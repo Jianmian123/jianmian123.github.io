@@ -253,7 +253,8 @@
       gap: 10px;
     }
 
-    .social-quick a {
+    .social-quick a,
+    .social-quick button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -272,9 +273,12 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.6);
       transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
       -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    .social-quick a:hover {
+    .social-quick a:hover,
+    .social-quick button:hover {
       transform: translateY(-3px) scale(1.08);
       box-shadow:
         0 8px 18px rgba(232, 165, 152, 0.30),
@@ -433,6 +437,9 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       position: relative;
       overflow: hidden;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
     }
 
     .social-card:hover {
@@ -731,16 +738,48 @@
       margin-bottom: 14px;
     }
 
-    .footer-social a {
+    .footer-social a,
+    .footer-social button {
       color: var(--muted-text);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s, transform 0.2s;
     }
-    .footer-social a:hover {
+    .footer-social button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .footer-social a:hover,
+    .footer-social button:hover {
       color: var(--primary-color);
       transform: translateY(-1px);
+    }
+
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 110;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      box-shadow: var(--fuzzy-shadow-hover);
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     @media (max-width: 640px) {
@@ -832,6 +871,9 @@
     <a href="#links" data-nav="links" class="side-dot" aria-label="跳转到社交平台">
       <span class="side-label">找到我</span>
     </a>
+    <a href="#friends" data-nav="friends" class="side-dot" aria-label="跳转到友情链接">
+      <span class="side-label">友情链接</span>
+    </a>
   </aside>
 
   <header>
@@ -857,7 +899,7 @@
       <div class="social-quick" aria-label="社交平台快捷跳转">
         <a href="https://wpa.qq.com/msgrd?v=3&uin=1246324409&site=qq&menu=yes" target="_blank" rel="noopener noreferrer" title="QQ · 1246324409" aria-label="QQ">🐧</a>
         <a href="https://github.com/Jianmian123" target="_blank" rel="noopener noreferrer" title="GitHub · Jianmian123" aria-label="GitHub">🐙</a>
-        <a href="mailto:1246324409@qq.com" title="邮箱 · 1246324409@qq.com" aria-label="邮箱">✉️</a>
+        <button type="button" data-copy-email="1246324409@qq.com" title="复制邮箱 · 1246324409@qq.com" aria-label="复制邮箱地址">✉️</button>
       </div>
     </div>
   </header>
@@ -1002,15 +1044,43 @@
           <div class="social-arrow">↗</div>
         </a>
 
-        <a class="social-card" data-reveal href="mailto:1246324409@qq.com">
+        <button class="social-card" data-reveal data-copy-email="1246324409@qq.com" type="button" aria-label="复制邮箱地址">
           <div class="social-icon">✉️</div>
           <div class="social-info">
             <div class="social-name">邮箱</div>
-            <div class="social-desc">1246324409@qq.com</div>
+            <div class="social-desc">点击复制：1246324409@qq.com</div>
+          </div>
+          <div class="social-arrow">⧉</div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="friends">
+    <div class="container">
+      <h2>友情链接</h2>
+      <p style="margin-bottom: 20px; color: var(--muted-text); font-size: 0.95rem;">
+        欢迎交换友链！复制下方邮箱并发送申请，请附上站点名称、网址和简介。
+      </p>
+      <div class="social-grid">
+        <a class="social-card" data-reveal href="https://nanpuxi.top/" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon">🌐</div>
+          <div class="social-info">
+            <div class="social-name">南浦Xi的主页</div>
+            <div class="social-desc">nanpuxi.top</div>
           </div>
           <div class="social-arrow">↗</div>
         </a>
 
+        <button class="social-card" data-reveal data-copy-email="1246324409@qq.com" type="button" aria-label="复制邮箱以申请交换友链">
+          <div class="social-icon">🤝</div>
+          <div class="social-info">
+            <div class="social-name">申请交换友链</div>
+            <div class="social-desc">点击复制邮箱：1246324409@qq.com</div>
+          </div>
+          <div class="social-arrow">⧉</div>
+        </button>
       </div>
     </div>
   </section>
@@ -1023,16 +1093,18 @@
     <a href="#works" data-nav="works">设定与参与</a>
     <a href="#personality" data-nav="personality">性格 · ENFP</a>
     <a href="#links" data-nav="links">找到我</a>
+    <a href="#friends" data-nav="friends">友情链接</a>
     <a href="#top" class="toc-top">回到顶部 ↑</a>
   </div>
 
   <button class="back-to-top" id="backToTop" aria-label="回到顶部" title="回到顶部" type="button">↑</button>
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
   <footer>
     <div class="container">
       <div class="footer-social">
         <a href="https://github.com/Jianmian123" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:1246324409@qq.com">邮箱</a>
+        <button type="button" data-copy-email="1246324409@qq.com">复制邮箱</button>
       </div>
       © <span id="year"></span> Haavk · 悸桉眠
     </div>
@@ -1119,6 +1191,66 @@
           if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = '📑'; }
         }
       } catch (err) {}
+    }
+
+    /* 复制邮箱 */
+    var copyToast = document.getElementById('copyToast');
+    var copyToastTimer;
+    function showCopyToast(message) {
+      copyToast.textContent = message;
+      copyToast.classList.add('show');
+      window.clearTimeout(copyToastTimer);
+      copyToastTimer = window.setTimeout(function () {
+        copyToast.classList.remove('show');
+      }, 2400);
+    }
+    function fallbackCopyText(text) {
+      var textArea = document.createElement('textarea');
+      var activeElement = document.activeElement;
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      var copied = false;
+      try {
+        document.body.appendChild(textArea);
+        textArea.select();
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      } finally {
+        if (textArea.parentNode) textArea.parentNode.removeChild(textArea);
+        if (activeElement && typeof activeElement.focus === 'function') activeElement.focus();
+      }
+      return copied;
+    }
+    function reportCopyResult(email) {
+      showCopyToast(fallbackCopyText(email)
+        ? '已复制邮箱：' + email
+        : '复制失败，请手动复制：' + email);
+    }
+
+    var emailButtons = document.querySelectorAll('[data-copy-email]');
+    for (var emailIndex = 0; emailIndex < emailButtons.length; emailIndex++) {
+      emailButtons[emailIndex].addEventListener('click', function () {
+        var email = this.getAttribute('data-copy-email');
+        if (!email) return;
+        var copyPromise = null;
+        try {
+          if (window.isSecureContext && navigator.clipboard) {
+            copyPromise = navigator.clipboard.writeText(email);
+          }
+        } catch (err) {}
+        if (copyPromise && typeof copyPromise.then === 'function') {
+          copyPromise.then(function () {
+            showCopyToast('已复制邮箱：' + email);
+          }, function () {
+            reportCopyResult(email);
+          });
+        } else {
+          reportCopyResult(email);
+        }
+      });
     }
 
     /* 移动端菜单 */
